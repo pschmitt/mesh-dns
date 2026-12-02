@@ -1,0 +1,22 @@
+[package]
+name = "mesh-dns"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Authoritative DNS for mesh peer aliases, backed by the local Tailscale and NetBird resolvers"
+license = "GPL-3.0-only"
+repository = "https://github.com/pschmitt/mesh-dns"
+readme = "README.md"
+
+[dependencies]
+fastrand = "2"
+hickory-proto = { version = "0.25", default-features = false, features = ["std"] }
+serde_json = "1"
+tokio = { version = "1", features = ["io-util", "macros", "net", "process", "rt", "sync", "time"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
