@@ -10,7 +10,7 @@ use tokio::net::{TcpListener, TcpStream, UdpSocket};
 use tokio::sync::Semaphore;
 use tokio::task::JoinSet;
 
-use crate::resolver::Resolver;
+use crate::resolver::{Resolver, Transport};
 
 const IN_FLIGHT: usize = 32;
 const MAX_DATAGRAM: usize = 8192;
@@ -71,7 +71,7 @@ async fn serve_udp(
         let resolver = Arc::clone(&resolver);
         tokio::spawn(async move {
             let _permit = permit;
-            let result = match resolver.answer(&packet).await {
+            let result = match resolver.answer(&packet, Transport::Udp).await {
                 Ok(response) => socket
                     .send_to(&response, client)
                     .await
@@ -119,7 +119,7 @@ async fn handle_tcp(
     if read_exact(&mut stream, &mut packet).await? < packet.len() {
         return Ok(());
     }
-    let response = resolver.answer(&packet).await?;
+    let response = resolver.answer(&packet, Transport::Tcp).await?;
     let length = u16::try_from(response.len())?;
     let mut framed = Vec::with_capacity(response.len() + 2);
     framed.extend_from_slice(&length.to_be_bytes());

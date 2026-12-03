@@ -10,7 +10,7 @@ use std::process::Stdio;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use hickory_proto::op::{Message, MessageType, Query, ResponseCode};
+use hickory_proto::op::{Edns, Message, MessageType, Query, ResponseCode};
 use hickory_proto::rr::rdata::{AAAA, CNAME, NS, SOA};
 use hickory_proto::rr::{Name, RData, Record, RecordType};
 use tokio::process::Command;
@@ -27,6 +27,14 @@ const VPN_TTL: u32 = 30;
 const VPN_CHOICE_TTL: Duration = Duration::from_secs(30);
 const UPSTREAM_TIMEOUT: Duration = Duration::from_secs(3);
 const PING_TIMEOUT: Duration = Duration::from_secs(2);
+/// The UDP payload size this server advertises, the DNS flag day value.
+const EDNS_PAYLOAD: u16 = 1232;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Transport {
+    Udp,
+    Tcp,
+}
 
 /// A request that gets no response at all. The Python server drops a
 /// request when an exception escapes its handler; these are the cases.
@@ -79,10 +87,27 @@ impl Resolver {
         }
     }
 
-    pub async fn answer(&self, packet: &[u8]) -> Result<Vec<u8>, Dropped> {
+    pub async fn answer(&self, packet: &[u8], transport: Transport) -> Result<Vec<u8>, Dropped> {
         let request = Message::from_vec(packet).map_err(Dropped::Unparseable)?;
-        let reply = self.respond(request).await?;
-        reply.to_vec().map_err(Dropped::Unencodable)
+        let client_payload = request.extensions().as_ref().map(Edns::max_payload);
+        let mut reply = self.respond(request).await?;
+        if client_payload.is_some() {
+            let mut edns = Edns::new();
+            edns.set_max_payload(EDNS_PAYLOAD);
+            reply.set_edns(edns);
+        }
+        let encoded = reply.to_vec().map_err(Dropped::Unencodable)?;
+        // A UDP answer that does not fit the client's buffer is sent empty
+        // with TC set, so the client asks again over TCP.
+        let limit = usize::from(client_payload.map_or(512, |payload| payload.max(512)));
+        if transport == Transport::Udp && encoded.len() > limit {
+            reply.set_truncated(true);
+            reply.take_answers();
+            reply.take_name_servers();
+            reply.take_additionals();
+            return reply.to_vec().map_err(Dropped::Unencodable);
+        }
+        Ok(encoded)
     }
 
     /// Boxed, because a `.vpn` answer recurses into the `nb` and `ts` zones.

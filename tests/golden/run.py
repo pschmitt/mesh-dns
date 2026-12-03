@@ -173,6 +173,9 @@ TS_RECORDS = {
         ("A", A("100.64.0.8"), 90),
     ],
 }
+TS_RECORDS[(f"many.{TS_SUFFIX}", "A")] = [
+    ("A", A(f"100.64.1.{index}"), 60) for index in range(1, 41)
+]
 TS_RCODES = {f"srvfail.{TS_SUFFIX}": RCODE.SERVFAIL}
 
 NB_RECORDS = {
@@ -262,6 +265,10 @@ BASE_QUERIES = [
     query(d("remote.ts"), "A", marked=True),
     query(d("srvfail.ts"), "A"),
     query(d("multi.ts"), "A"),
+    # 40 addresses: more than 512 bytes, less than 1232.
+    query(d("many.ts"), "A"),
+    query(d("many.ts"), "A", tcp=True),
+    query(d("many.ts"), "A", marked=True),
     query(d("node-10.nb"), "A"),
     query(d("node-10.nb"), "AAAA"),
     query(d("pc4.nb"), "AAAA"),
@@ -510,11 +517,14 @@ def normalize(record):
         for name in ("qr", "opcode", "aa", "tc", "rd", "ra", "ad", "cd", "rcode")
     }
 
+    def rdata(rr):
+        # An OPT record's data is its list of options.
+        if rr.rtype == QTYPE.OPT:
+            return [(option.code, option.data.hex()) for option in rr.rdata]
+        return rr.rdata.toZone()
+
     def rrs(section):
-        return [
-            (str(rr.rname), QTYPE.get(rr.rtype), rr.rclass, rr.ttl, rr.rdata.toZone())
-            for rr in section
-        ]
+        return [(str(rr.rname), QTYPE.get(rr.rtype), rr.rclass, rr.ttl, rdata(rr)) for rr in section]
 
     return {
         "flags": flags,

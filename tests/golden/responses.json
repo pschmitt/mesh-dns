@@ -349,7 +349,15 @@
    ]
   },
   "faraway.vpn.mesh.example A marked": {
-   "additional": [],
+   "additional": [
+    [
+     ".",
+     "OPT",
+     1232,
+     0,
+     []
+    ]
+   ],
    "answer": [],
    "authority": [
     [
@@ -748,6 +756,645 @@
    "questions": [
     [
      "gw.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "many.ts.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 1
+   },
+   "questions": [
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "many.ts.mesh.example A marked": {
+   "additional": [
+    [
+     ".",
+     "OPT",
+     1232,
+     0,
+     []
+    ]
+   ],
+   "answer": [
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.1"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.2"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.3"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.4"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.5"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.6"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.7"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.8"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.9"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.10"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.11"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.12"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.13"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.14"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.15"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.16"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.17"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.18"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.19"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.20"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.21"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.22"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.23"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.24"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.25"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.26"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.27"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.28"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.29"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.30"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.31"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.32"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.33"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.34"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.35"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.36"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.37"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.38"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.39"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.40"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "many.ts.mesh.example A tcp": {
+   "additional": [],
+   "answer": [
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.1"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.2"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.3"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.4"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.5"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.6"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.7"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.8"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.9"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.10"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.11"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.12"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.13"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.14"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.15"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.16"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.17"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.18"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.19"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.20"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.21"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.22"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.23"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.24"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.25"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.26"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.27"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.28"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.29"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.30"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.31"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.32"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.33"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.34"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.35"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.36"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.37"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.38"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.39"
+    ],
+    [
+     "many.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.1.40"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "many.ts.mesh.example.",
      "A",
      1
     ]
@@ -1218,7 +1865,15 @@
    ]
   },
   "remote.ts.mesh.example A marked": {
-   "additional": [],
+   "additional": [
+    [
+     ".",
+     "OPT",
+     1232,
+     0,
+     []
+    ]
+   ],
    "answer": [],
    "authority": [
     [
@@ -1758,7 +2413,15 @@
    ]
   },
   "gw.ts.mesh.example A marked": {
-   "additional": [],
+   "additional": [
+    [
+     ".",
+     "OPT",
+     1232,
+     0,
+     []
+    ]
+   ],
    "answer": [],
    "authority": [],
    "flags": {
