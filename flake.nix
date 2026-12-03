@@ -128,10 +128,17 @@
       }
     )
     // {
-      # Built by nixbot: the x86_64 package, the router binary and the checks.
+      # Built by Circus for both Linux systems. The armv7 router binary is
+      # cross-compiled from x86_64 only.
       hydraJobs = {
-        inherit (self.packages.x86_64-linux) mesh-dns mesh-dns-armv7;
-        checks = self.checks.x86_64-linux;
+        x86_64-linux = {
+          inherit (self.packages.x86_64-linux) mesh-dns mesh-dns-armv7;
+          checks = self.checks.x86_64-linux;
+        };
+        aarch64-linux = {
+          inherit (self.packages.aarch64-linux) mesh-dns;
+          checks = self.checks.aarch64-linux;
+        };
       };
     };
 }
