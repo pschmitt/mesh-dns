@@ -37,6 +37,7 @@ The static OpenWrt binary is `packages.<system>.mesh-dns-armv7`. See
 ## Quick start
 
 ```sh
+mesh-dns --version                                   # or: mesh-dns version
 export MESH_DNS_DOMAIN=example.com                   # zones: ts., nb., vpn.example.com
 export MESH_DNS_LISTEN=127.0.0.1 MESH_DNS_PORT=15553 # where to listen
 export TAILSCALE_BIN=$(command -v tailscale)         # status --json for the suffix
