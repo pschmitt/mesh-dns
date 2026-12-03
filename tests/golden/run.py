@@ -117,12 +117,13 @@ def records_resolver(records, rcodes=None):
     return respond
 
 
-def peer(authoritative, positives, silent=False, rcode=RCODE.NXDOMAIN):
+def peer(authoritative, positives, silent=False, rcode=RCODE.NXDOMAIN, delay=0):
     """A fake mesh DNS peer: `positives` maps a lowercase name to records."""
 
     def respond(request):
         if silent:
             return None
+        time.sleep(delay)
         name = str(request.q.qname).lower().rstrip(".")
         reply = request.reply(ra=0, aa=1 if authoritative else 0)
         if name in positives:
@@ -187,7 +188,17 @@ PEER_POSITIVES = {
 }
 
 
-def query(name, qtype="A", rd=1, cd=0, opcode=0, marked=False, tcp=False, questions=None):
+def query(
+    name,
+    qtype="A",
+    rd=1,
+    cd=0,
+    opcode=0,
+    marked=False,
+    tcp=False,
+    questions=None,
+    max_seconds=None,
+):
     record = DNSRecord.question(name, qtype)
     record.header.rd = rd
     record.header.cd = cd
@@ -203,11 +214,11 @@ def query(name, qtype="A", rd=1, cd=0, opcode=0, marked=False, tcp=False, questi
     label += " tcp" if tcp else ""
     if questions is not None:
         label = f"{len(questions)} questions"
-    return label, record.pack(), tcp
+    return label, record.pack(), tcp, max_seconds
 
 
 def raw(label, packet, tcp=False):
-    return label, packet, tcp
+    return label, packet, tcp, None
 
 
 def d(name):
@@ -269,6 +280,20 @@ BASE_QUERIES = [
 ]
 
 SCENARIOS = [
+    {
+        # A peer that answers, but slowly, is never backed off. A vpn name
+        # nobody has must cost one round of peer queries, not one per
+        # internal lookup.
+        "name": "slow peer",
+        "ts_status": TS_STATUS,
+        "nb_status": NB_STATUS,
+        "ping_ok": [],
+        "peers": ["slow"],
+        "queries": [
+            query(d("nothing.vpn"), "A", max_seconds=4),
+            query(d("remote.ts"), "A"),
+        ],
+    },
     {
         "name": "healthy",
         "ts_status": TS_STATUS,
@@ -366,6 +391,7 @@ def environment(scenario, workdir, commands):
                 positives=PEER_POSITIVES,
                 silent=kind == "silent",
                 rcode=RCODE.SERVFAIL if kind == "non-authoritative" else RCODE.NXDOMAIN,
+                delay=1.5 if kind == "slow" else 0,
             )
         )
         fakes.append(fake)
@@ -521,20 +547,27 @@ def reference_command(reference):
     return command
 
 
+def timed_exchange(port, packet, tcp):
+    started = time.monotonic()
+    response = exchange(port, packet, tcp)
+    return response, time.monotonic() - started
+
+
 def run_scenarios(commands, only):
-    """Yields (scenario, label, {name: response}) for every exchange."""
+    """Yields (scenario, label, max_seconds, {name: (response, seconds)})
+    for every exchange."""
     for scenario in SCENARIOS:
         if only and scenario["name"] not in only:
             continue
         with tempfile.TemporaryDirectory() as workdir:
             with environment(scenario, workdir, commands) as ports:
-                for label, packet, tcp in scenario["queries"]:
+                for label, packet, tcp, max_seconds in scenario["queries"]:
                     with ThreadPoolExecutor(max_workers=len(ports)) as pool:
                         futures = {
-                            name: pool.submit(exchange, port, packet, tcp)
+                            name: pool.submit(timed_exchange, port, packet, tcp)
                             for name, port in ports.items()
                         }
-                        yield scenario["name"], label, {
+                        yield scenario["name"], label, max_seconds, {
                             name: future.result() for name, future in futures.items()
                         }
 
@@ -559,8 +592,8 @@ def main():
         else:
             parser.error("--record needs --reference or --rust")
         golden = {}
-        for scenario, label, responses in run_scenarios(commands, args.scenario):
-            golden.setdefault(scenario, {})[label] = responses["recorded"]
+        for scenario, label, _, responses in run_scenarios(commands, args.scenario):
+            golden.setdefault(scenario, {})[label] = responses["recorded"][0]
         Path(args.golden).write_text(json.dumps(golden, indent=1, sort_keys=True) + "\n")
         print(f"recorded {sum(len(v) for v in golden.values())} exchanges to {args.golden}")
         return 0
@@ -571,11 +604,15 @@ def main():
     commands = {"rust": lambda _: [str(args.rust)]}
     compared = 0
     differences = []
-    for scenario, label, responses in run_scenarios(commands, args.scenario):
+    for scenario, label, max_seconds, responses in run_scenarios(commands, args.scenario):
         expected = golden.get(scenario, {}).get(label, "missing from the golden file")
-        actual = json.loads(json.dumps(responses["rust"]))
+        response, seconds = responses["rust"]
+        actual = json.loads(json.dumps(response))
         compared += 1
-        if expected != actual:
+        if max_seconds is not None and seconds > max_seconds:
+            differences.append((scenario, label, f"an answer within {max_seconds} s", f"{seconds:.1f} s"))
+            print(f"SLOW  [{scenario}] {label}: {seconds:.1f} s", flush=True)
+        elif expected != actual:
             differences.append((scenario, label, expected, actual))
             print(f"DIFF  [{scenario}] {label}", flush=True)
         else:

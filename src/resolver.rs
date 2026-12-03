@@ -203,25 +203,40 @@ impl Resolver {
             return Ok(VpnChoice::Mesh(mesh));
         }
 
+        // The four lookups run at once and are marked, so they use only this
+        // server's own view of the meshes: the peers are asked once below,
+        // for the vpn name itself, instead of once per lookup.
+        let lookup = |mesh: Mesh, record_type: RecordType| {
+            let name = name_from(&format!("{host}.{}.{}", mesh.label(), self.config.domain));
+            self.respond(wire::peer_question(name, record_type))
+        };
+        let (netbird_a, netbird_aaaa, tailscale_a, tailscale_aaaa) = tokio::join!(
+            lookup(Mesh::NetBird, RecordType::A),
+            lookup(Mesh::NetBird, RecordType::AAAA),
+            lookup(Mesh::Tailscale, RecordType::A),
+            lookup(Mesh::Tailscale, RecordType::AAAA),
+        );
+        let results = [
+            (Mesh::NetBird, RecordType::A, netbird_a?),
+            (Mesh::NetBird, RecordType::AAAA, netbird_aaaa?),
+            (Mesh::Tailscale, RecordType::A, tailscale_a?),
+            (Mesh::Tailscale, RecordType::AAAA, tailscale_aaaa?),
+        ];
+
         let mut candidates: Vec<(Mesh, Vec<String>)> = Vec::new();
         let mut failures = false;
-        for mesh in [Mesh::NetBird, Mesh::Tailscale] {
-            for record_type in [RecordType::A, RecordType::AAAA] {
-                let name = name_from(&format!("{host}.{}.{}", mesh.label(), self.config.domain));
-                // A fresh, unmarked question, like the Python server builds.
-                let result = self.respond(wire::question(name, record_type)).await?;
-                failures |= result.response_code() == ResponseCode::ServFail;
-                let addresses: Vec<String> = result
-                    .answers()
-                    .iter()
-                    .filter(|record| record.record_type() == record_type)
-                    .map(|record| record.data().to_string())
-                    .collect();
-                if !addresses.is_empty() {
-                    match candidates.iter_mut().find(|(known, _)| *known == mesh) {
-                        Some((_, known)) => known.extend(addresses),
-                        None => candidates.push((mesh, addresses)),
-                    }
+        for (mesh, record_type, result) in results {
+            failures |= result.response_code() == ResponseCode::ServFail;
+            let addresses: Vec<String> = result
+                .answers()
+                .iter()
+                .filter(|record| record.record_type() == record_type)
+                .map(|record| record.data().to_string())
+                .collect();
+            if !addresses.is_empty() {
+                match candidates.iter_mut().find(|(known, _)| *known == mesh) {
+                    Some((_, known)) => known.extend(addresses),
+                    None => candidates.push((mesh, addresses)),
                 }
             }
         }

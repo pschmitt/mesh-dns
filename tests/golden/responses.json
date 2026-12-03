@@ -1661,6 +1661,70 @@
    ]
   }
  },
+ "slow peer": {
+  "nothing.vpn.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "vpn.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "nothing.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "remote.ts.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "remote.ts.mesh.example.",
+     "A",
+     1,
+     45,
+     "10.9.9.9"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "remote.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  }
+ },
  "tailscale cli fails": {
   "gw.ts.mesh.example A": {
    "additional": [],
