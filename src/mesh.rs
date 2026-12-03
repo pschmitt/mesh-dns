@@ -46,10 +46,11 @@ struct MeshState {
     ipv6: Ipv6Map,
 }
 
-/// Both meshes behind one lock, which is held while a CLI runs, so
-/// concurrent queries do not start the CLI twice.
+/// One lock per mesh, held while its CLI runs, so concurrent queries do not
+/// start the same CLI twice and a slow CLI only holds up its own mesh.
 pub struct Meshes {
-    state: Mutex<HashMap<Mesh, MeshState>>,
+    tailscale: Mutex<MeshState>,
+    netbird: Mutex<MeshState>,
 }
 
 #[derive(Debug)]
@@ -72,14 +73,21 @@ impl std::error::Error for MeshError {}
 impl Meshes {
     pub fn new() -> Self {
         Self {
-            state: Mutex::new(HashMap::new()),
+            tailscale: Mutex::new(MeshState::default()),
+            netbird: Mutex::new(MeshState::default()),
+        }
+    }
+
+    fn state(&self, mesh: Mesh) -> &Mutex<MeshState> {
+        match mesh {
+            Mesh::Tailscale => &self.tailscale,
+            Mesh::NetBird => &self.netbird,
         }
     }
 
     /// The mesh's MagicDNS suffix, refreshed from the CLI once a minute.
     pub async fn suffix(&self, config: &Config, mesh: Mesh) -> Result<String, MeshError> {
-        let mut states = self.state.lock().await;
-        let state = states.entry(mesh).or_default();
+        let mut state = self.state(mesh).lock().await;
         if let Some((suffix, expires)) = &state.suffix
             && Instant::now() < *expires
         {
@@ -110,18 +118,18 @@ impl Meshes {
     /// The peer an alias stands for: the alias itself when unknown, `None`
     /// when it is ambiguous.
     pub async fn resolve_alias(&self, mesh: Mesh, host: &str) -> Option<String> {
-        let states = self.state.lock().await;
-        match states.get(&mesh).and_then(|state| state.aliases.get(host)) {
+        match self.state(mesh).lock().await.aliases.get(host) {
             Some(peer) => peer.clone(),
             None => Some(host.to_owned()),
         }
     }
 
     pub async fn ipv6(&self, mesh: Mesh, peer: &str) -> Vec<String> {
-        let states = self.state.lock().await;
-        states
-            .get(&mesh)
-            .and_then(|state| state.ipv6.get(peer))
+        self.state(mesh)
+            .lock()
+            .await
+            .ipv6
+            .get(peer)
             .cloned()
             .unwrap_or_default()
     }
