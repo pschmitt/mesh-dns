@@ -117,13 +117,20 @@ def records_resolver(records, rcodes=None):
     return respond
 
 
-def peer(authoritative, positives, silent=False, rcode=RCODE.NXDOMAIN, delay=0):
-    """A fake mesh DNS peer: `positives` maps a lowercase name to records."""
+def peer(authoritative, positives, silent=False, rcode=RCODE.NXDOMAIN, delay=0, zones=None):
+    """A fake mesh DNS peer: `positives` maps a lowercase name to records.
+    With `zones`, it answers SERVFAIL outside those zone labels."""
 
     def respond(request):
         if silent:
             return None
         time.sleep(delay)
+        if zones is not None:
+            name = str(request.q.qname).lower().rstrip(".")
+            if not any(name.endswith(f".{zone}.{DOMAIN}") for zone in zones):
+                reply = request.reply(ra=0, aa=1)
+                reply.header.rcode = RCODE.SERVFAIL
+                return reply
         name = str(request.q.qname).lower().rstrip(".")
         reply = request.reply(ra=0, aa=1 if authoritative else 0)
         if name in positives:
@@ -348,6 +355,17 @@ SCENARIOS = [
         "queries": [query(d("nope.vpn"), "A"), query(d("faraway.vpn"), "A")],
     },
     {
+        # Each server sees part of the meshes: Tailscale fails here, and the
+        # peer only knows that the name does not exist in the ts zone. The
+        # vpn answer combines both views.
+        "name": "partial views",
+        "ts_status": {**TS_STATUS, "BackendState": "Stopped"},
+        "nb_status": NB_STATUS,
+        "ping_ok": [],
+        "peers": ["authoritative-ts-only"],
+        "queries": [query(d("nope.vpn"), "A")],
+    },
+    {
         "name": "invalid netbird suffix",
         "ts_status": TS_STATUS,
         "nb_status": {**NB_STATUS, "fqdn": "gw.bad_suffix"},
@@ -408,6 +426,7 @@ def environment(scenario, workdir, commands):
                 silent=kind == "silent",
                 rcode=RCODE.SERVFAIL if kind == "non-authoritative" else RCODE.NXDOMAIN,
                 delay=1.5 if kind == "slow" else 0,
+                zones=["ts"] if kind == "authoritative-ts-only" else None,
             )
         )
         fakes.append(fake)

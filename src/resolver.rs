@@ -228,18 +228,15 @@ impl Resolver {
             return Ok(VpnChoice::Mesh(mesh));
         }
 
-        // The four lookups run at once and are marked, so they use only this
-        // server's own view of the meshes: the peers are asked once below,
-        // for the vpn name itself, instead of once per lookup.
-        let lookup = |mesh: Mesh, record_type: RecordType| {
-            let name = name_from(&format!("{host}.{}.{}", mesh.label(), self.config.domain));
-            self.respond(wire::peer_question(name, record_type))
-        };
+        // The four lookups run at once. Each first uses only this server's
+        // own view of the mesh; only one that fails here (SERVFAIL) asks the
+        // peers, so a name nobody has costs no peer round per lookup.
+        let may_ask_peers = !wire::is_peer_query(request);
         let (netbird_a, netbird_aaaa, tailscale_a, tailscale_aaaa) = tokio::join!(
-            lookup(Mesh::NetBird, RecordType::A),
-            lookup(Mesh::NetBird, RecordType::AAAA),
-            lookup(Mesh::Tailscale, RecordType::A),
-            lookup(Mesh::Tailscale, RecordType::AAAA),
+            self.lookup(host, Mesh::NetBird, RecordType::A, may_ask_peers),
+            self.lookup(host, Mesh::NetBird, RecordType::AAAA, may_ask_peers),
+            self.lookup(host, Mesh::Tailscale, RecordType::A, may_ask_peers),
+            self.lookup(host, Mesh::Tailscale, RecordType::AAAA, may_ask_peers),
         );
         let results = [
             (Mesh::NetBird, RecordType::A, netbird_a?),
@@ -302,6 +299,25 @@ impl Resolver {
         } else {
             VpnChoice::Fail(ResponseCode::NXDomain)
         })
+    }
+
+    /// `host` in one mesh zone: from this server's view, then through the
+    /// peers when that fails and the request may ask them.
+    async fn lookup(
+        &self,
+        host: &str,
+        mesh: Mesh,
+        record_type: RecordType,
+        may_ask_peers: bool,
+    ) -> Result<Message, Dropped> {
+        let name = name_from(&format!("{host}.{}.{}", mesh.label(), self.config.domain));
+        let local = self
+            .respond(wire::peer_question(name.clone(), record_type))
+            .await?;
+        if may_ask_peers && local.response_code() == ResponseCode::ServFail {
+            return self.respond(wire::question(name, record_type)).await;
+        }
+        Ok(local)
     }
 
     /// One ICMP echo with a one second deadline. A ping that cannot run or
