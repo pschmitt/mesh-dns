@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>mesh-dns</title>
+  <defs>
+    <linearGradient id="md-bg" x1="8" y1="2" x2="92" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34d1bf"/>
+      <stop offset="1" stop-color="#1d5fa8"/>
+    </linearGradient>
+    <radialGradient id="md-body" cx="44" cy="46" r="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dff4f7"/>
+    </radialGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="url(#md-bg)"/>
+
+  <!-- the mesh: peers linked to each other and to the little resolver -->
+  <g stroke="#ffffff" stroke-linecap="round" fill="none">
+    <path d="M21 23 L79 23 L82 79 L18 79 Z" stroke-width="2" stroke-opacity="0.28" stroke-dasharray="1 5"/>
+    <path d="M21 23 L50 55 M79 23 L50 55 M18 79 L50 55 M82 79 L50 55" stroke-width="3" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- peers -->
+  <g fill="#ffffff">
+    <circle cx="21" cy="23" r="7"/>
+    <circle cx="79" cy="23" r="7"/>
+    <circle cx="18" cy="79" r="7"/>
+    <circle cx="82" cy="79" r="7"/>
+  </g>
+  <g fill="#2bb8b0">
+    <circle cx="21" cy="23" r="3"/>
+    <circle cx="79" cy="23" r="3"/>
+  </g>
+  <g fill="#2a72b8">
+    <circle cx="18" cy="79" r="3"/>
+    <circle cx="82" cy="79" r="3"/>
+  </g>
+
+  <!-- the resolver mascot -->
+  <ellipse cx="50" cy="81" rx="15" ry="3" fill="#0d3563" fill-opacity="0.25"/>
+  <circle cx="50" cy="55" r="23" fill="url(#md-body)"/>
+  <g fill="#173a5e">
+    <ellipse cx="42" cy="53" rx="3.4" ry="4.2"/>
+    <ellipse cx="58" cy="53" rx="3.4" ry="4.2"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="43.2" cy="51.4" r="1.3"/>
+    <circle cx="59.2" cy="51.4" r="1.3"/>
+  </g>
+  <g fill="#ff8fab" fill-opacity="0.55">
+    <ellipse cx="36" cy="61" rx="4" ry="2.4"/>
+    <ellipse cx="64" cy="61" rx="4" ry="2.4"/>
+  </g>
+  <path d="M45.5 61.5 Q50 66 54.5 61.5" fill="none" stroke="#173a5e" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" width="128" height="128" alt="mesh-dns logo: a smiling white resolver node linked to four peer nodes">
+</p>
+
 <h1 align="center">mesh-dns</h1>
 
 <p align="center">
