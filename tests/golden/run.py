@@ -339,6 +339,15 @@ SCENARIOS = [
         "queries": [query(d("gw.ts"), "A"), query(d("node-10.vpn"), "A")],
     },
     {
+        # Local lookups fail, but a peer knows the name does not exist.
+        "name": "tailscale stopped, peers answer",
+        "ts_status": {**TS_STATUS, "BackendState": "Stopped"},
+        "nb_status": NB_STATUS,
+        "ping_ok": [],
+        "peers": ["authoritative"],
+        "queries": [query(d("nope.vpn"), "A"), query(d("faraway.vpn"), "A")],
+    },
+    {
         "name": "invalid netbird suffix",
         "ts_status": TS_STATUS,
         "nb_status": {**NB_STATUS, "fqdn": "gw.bad_suffix"},

@@ -210,7 +210,7 @@ impl Resolver {
             }
             VpnChoice::Fail(code) => {
                 reply.set_response_code(code);
-                if code == ResponseCode::NXDomain {
+                if matches!(code, ResponseCode::NXDomain | ResponseCode::NoError) {
                     return Ok(self.negative(reply, zone));
                 }
             }
@@ -280,17 +280,15 @@ impl Resolver {
         }
 
         // A marked request cannot ask again, avoiding loops during outages.
+        let mut peer_verdict = None;
+        let query = &request.queries()[0];
         if !wire::is_peer_query(request)
-            && let Some(answer) = self
-                .peers
-                .ask(
-                    request.queries()[0].name(),
-                    request.queries()[0].query_type(),
-                )
-                .await
-            && !answer.answers().is_empty()
+            && let Some(answer) = self.peers.ask(query.name(), query.query_type()).await
         {
-            return Ok(VpnChoice::Peer(answer));
+            if !answer.answers().is_empty() {
+                return Ok(VpnChoice::Peer(answer));
+            }
+            peer_verdict = Some(answer.response_code());
         }
         let has = |mesh| candidates.iter().any(|(known, _)| *known == mesh);
         Ok(if has(Mesh::Tailscale) {
@@ -298,7 +296,9 @@ impl Resolver {
         } else if has(Mesh::NetBird) {
             VpnChoice::Mesh(Mesh::NetBird)
         } else if failures {
-            VpnChoice::Fail(ResponseCode::ServFail)
+            // This server could not look the host up itself; an
+            // authoritative negative answer from a peer that could decides.
+            VpnChoice::Fail(peer_verdict.unwrap_or(ResponseCode::ServFail))
         } else {
             VpnChoice::Fail(ResponseCode::NXDomain)
         })
