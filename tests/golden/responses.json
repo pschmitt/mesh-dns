@@ -1,0 +1,1997 @@
+{
+ "healthy": {
+  "-dash.ts.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "-dash.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "0 questions": {
+   "additional": [],
+   "answer": [],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 1,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     ".",
+     "A",
+     1
+    ]
+   ]
+  },
+  "2 questions": {
+   "additional": [],
+   "answer": [],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 1,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "TuRRis.TS.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "TuRRis.TS.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "_acme-challenge.gw.ts.mesh.example TXT": {
+   "additional": [],
+   "answer": [
+    [
+     "_acme-challenge.gw.ts.mesh.example.",
+     "CNAME",
+     1,
+     60,
+     "_acme-challenge.gw.ts-acme.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "_acme-challenge.gw.ts.mesh.example.",
+     "TXT",
+     1
+    ]
+   ]
+  },
+  "_acme-challenge.x.vpn.mesh.example TXT": {
+   "additional": [],
+   "answer": [
+    [
+     "_acme-challenge.x.vpn.mesh.example.",
+     "CNAME",
+     1,
+     60,
+     "_acme-challenge.x.vpn-acme.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "_acme-challenge.x.vpn.mesh.example.",
+     "TXT",
+     1
+    ]
+   ]
+  },
+  "a.b.gw.ts.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "a.b.gw.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.0.1"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "a.b.gw.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.ts.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "bad_label.ts.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "bad_label.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "box1.ts.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "box1.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "example.com A": {
+   "additional": [],
+   "answer": [],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 5,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "example.com.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "faraway.vpn.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "faraway.vpn.mesh.example.",
+     "CNAME",
+     1,
+     45,
+     "faraway.nb.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "faraway.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "faraway.vpn.mesh.example A marked": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "vpn.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "faraway.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "garbage": null,
+  "garbage tcp": null,
+  "github-runner-7.ts.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "github-runner-7.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "github-runner-7.ts.mesh.example TXT": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "github-runner-7.ts.mesh.example.",
+     "TXT",
+     1
+    ]
+   ]
+  },
+  "github-runner-7.vpn.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "vpn.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "github-runner-7.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "gw.ts.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.0.1"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "gw.ts.mesh.example A cd": {
+   "additional": [],
+   "answer": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.0.1"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 1,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "gw.ts.mesh.example A opcode=2": {
+   "additional": [],
+   "answer": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.0.1"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 2,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "gw.ts.mesh.example A rd=0": {
+   "additional": [],
+   "answer": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.0.1"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 0,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "gw.ts.mesh.example A tcp": {
+   "additional": [],
+   "answer": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.0.1"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "gw.ts.mesh.example AAAA": {
+   "additional": [],
+   "answer": [
+    [
+     "gw.ts.mesh.example.",
+     "AAAA",
+     1,
+     60,
+     "fd7a::1"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "AAAA",
+     1
+    ]
+   ]
+  },
+  "gw.ts.mesh.example MX tcp": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "MX",
+     1
+    ]
+   ]
+  },
+  "gw.ts.mesh.example TXT": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "TXT",
+     1
+    ]
+   ]
+  },
+  "gw.vpn.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "gw.vpn.mesh.example.",
+     "CNAME",
+     1,
+     30,
+     "gw.ts.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 5,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "multi.ts.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "multi.ts.mesh.example.",
+     "A",
+     1,
+     20,
+     "100.64.0.7"
+    ],
+    [
+     "multi.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.0.8"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "multi.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "nb.mesh.example TXT": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "nb.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "nb.mesh.example.",
+     "TXT",
+     1
+    ]
+   ]
+  },
+  "nbonly.vpn.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "nbonly.vpn.mesh.example.",
+     "CNAME",
+     1,
+     30,
+     "nbonly.nb.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "nbonly.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "node-10.nb.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "node-10.nb.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.100.0.2"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "node-10.nb.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "node-10.nb.mesh.example AAAA": {
+   "additional": [],
+   "answer": [
+    [
+     "node-10.nb.mesh.example.",
+     "AAAA",
+     1,
+     60,
+     "fd00::2"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "node-10.nb.mesh.example.",
+     "AAAA",
+     1
+    ]
+   ]
+  },
+  "node-10.ts.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "node-10.ts.mesh.example.",
+     "A",
+     1,
+     30,
+     "100.64.0.2"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "node-10.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "node-10.ts.mesh.example AAAA": {
+   "additional": [],
+   "answer": [
+    [
+     "node-10.ts.mesh.example.",
+     "AAAA",
+     1,
+     45,
+     "fd99::10"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "node-10.ts.mesh.example.",
+     "AAAA",
+     1
+    ]
+   ]
+  },
+  "nothing.vpn.mesh.example A tcp": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "vpn.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "nothing.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "pc4-2.ts.mesh.example AAAA": {
+   "additional": [],
+   "answer": [
+    [
+     "pc4-2.ts.mesh.example.",
+     "AAAA",
+     1,
+     60,
+     "fd7a::3"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "pc4-2.ts.mesh.example.",
+     "AAAA",
+     1
+    ]
+   ]
+  },
+  "pc4.nb.mesh.example AAAA": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "nb.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "pc4.nb.mesh.example.",
+     "AAAA",
+     1
+    ]
+   ]
+  },
+  "pc4.ts.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "pc4.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.0.3"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "pc4.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "pc4.vpn.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "pc4.vpn.mesh.example.",
+     "CNAME",
+     1,
+     30,
+     "pc4.ts.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "pc4.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "pc4.vpn.mesh.example AAAA": {
+   "additional": [],
+   "answer": [
+    [
+     "pc4.vpn.mesh.example.",
+     "CNAME",
+     1,
+     30,
+     "pc4.ts.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "pc4.vpn.mesh.example.",
+     "AAAA",
+     1
+    ]
+   ]
+  },
+  "remote.ts.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "remote.ts.mesh.example.",
+     "A",
+     1,
+     45,
+     "10.9.9.9"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "remote.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "remote.ts.mesh.example A marked": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "remote.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "srvfail.ts.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "srvfail.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "ts.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "ts.mesh.example ANY": {
+   "additional": [],
+   "answer": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ],
+    [
+     "ts.mesh.example.",
+     "NS",
+     1,
+     60,
+     "ns1.mesh.example."
+    ],
+    [
+     "ts.mesh.example.",
+     "NS",
+     1,
+     60,
+     "ns2.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "ts.mesh.example.",
+     "ANY",
+     1
+    ]
+   ]
+  },
+  "ts.mesh.example NS": {
+   "additional": [],
+   "answer": [
+    [
+     "ts.mesh.example.",
+     "NS",
+     1,
+     60,
+     "ns1.mesh.example."
+    ],
+    [
+     "ts.mesh.example.",
+     "NS",
+     1,
+     60,
+     "ns2.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "ts.mesh.example.",
+     "NS",
+     1
+    ]
+   ]
+  },
+  "ts.mesh.example SOA": {
+   "additional": [],
+   "answer": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1
+    ]
+   ]
+  },
+  "unknown.ts.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "unknown.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "vpn.mesh.example ANY tcp": {
+   "additional": [],
+   "answer": [
+    [
+     "vpn.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ],
+    [
+     "vpn.mesh.example.",
+     "NS",
+     1,
+     60,
+     "ns1.mesh.example."
+    ],
+    [
+     "vpn.mesh.example.",
+     "NS",
+     1,
+     60,
+     "ns2.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "vpn.mesh.example.",
+     "ANY",
+     1
+    ]
+   ]
+  },
+  "vpn.mesh.example SOA": {
+   "additional": [],
+   "answer": [
+    [
+     "vpn.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "vpn.mesh.example.",
+     "SOA",
+     1
+    ]
+   ]
+  }
+ },
+ "invalid netbird suffix": {
+  "gw.nb.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 2,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.nb.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "gw.vpn.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "gw.vpn.mesh.example.",
+     "CNAME",
+     1,
+     30,
+     "gw.ts.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  }
+ },
+ "missing status keys": {
+  "gw.nb.mesh.example AAAA": {
+   "additional": [],
+   "answer": [],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 2,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.nb.mesh.example.",
+     "AAAA",
+     1
+    ]
+   ]
+  },
+  "gw.ts.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 2,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  }
+ },
+ "netbird fqdn without domain": {
+  "gw.nb.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 2,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.nb.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  }
+ },
+ "tailscale cli fails": {
+  "gw.ts.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "gw.ts.mesh.example A marked": {
+   "additional": [],
+   "answer": [],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 2,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "gw.vpn.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "gw.vpn.mesh.example.",
+     "CNAME",
+     1,
+     30,
+     "gw.nb.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "remote.ts.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "remote.ts.mesh.example.",
+     "A",
+     1,
+     45,
+     "10.9.9.9"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "remote.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  }
+ },
+ "tailscale stopped": {
+  "gw.ts.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 2,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "node-10.vpn.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "node-10.vpn.mesh.example.",
+     "CNAME",
+     1,
+     30,
+     "node-10.nb.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "node-10.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  }
+ },
+ "unreachable peers": {
+  "nothing.vpn.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "vpn.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "nothing.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "unknown.ts.mesh.example A": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "unknown.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "unknown.ts.mesh.example AAAA": {
+   "additional": [],
+   "answer": [],
+   "authority": [
+    [
+     "ts.mesh.example.",
+     "SOA",
+     1,
+     60,
+     "ns1.mesh.example. hostmaster.mesh.example. 1 300 60 86400 60"
+    ]
+   ],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 3,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "unknown.ts.mesh.example.",
+     "AAAA",
+     1
+    ]
+   ]
+  }
+ },
+ "vpn cache and repeats": {
+  "gw.ts.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.0.1"
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  },
+  "pc4.vpn.mesh.example A": {
+   "additional": [],
+   "answer": [
+    [
+     "pc4.vpn.mesh.example.",
+     "CNAME",
+     1,
+     30,
+     "pc4.ts.mesh.example."
+    ]
+   ],
+   "authority": [],
+   "flags": {
+    "aa": 1,
+    "ad": 0,
+    "cd": 0,
+    "opcode": 0,
+    "qr": 1,
+    "ra": 0,
+    "rcode": 0,
+    "rd": 1,
+    "tc": 0
+   },
+   "questions": [
+    [
+     "pc4.vpn.mesh.example.",
+     "A",
+     1
+    ]
+   ]
+  }
+ }
+}

@@ -54,7 +54,7 @@ names everywhere.
 | Topic                                         |                                                        |
 | --------------------------------------------- | ------------------------------------------------------ |
 | [Configuration](docs/configuration.md)        | Environment variables and their defaults               |
-| [Parity contract](docs/parity-contract.md)    | How the port from Python is verified, and what differs |
+| [Testing](docs/testing.md)                    | The golden test and how to update it                   |
 
 ## License
 

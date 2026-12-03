@@ -91,16 +91,16 @@
         );
 
         python = pkgs.python3.withPackages (p: [ p.dnslib ]);
-        # The Python implementation runs next to the Rust one on the same
-        # queries; every response must match (docs/parity-contract.md).
-        differential =
-          pkgs.runCommand "mesh-dns-differential"
+        # Every response to the fixed query set must match the recorded
+        # golden file (docs/testing.md).
+        golden =
+          pkgs.runCommand "mesh-dns-golden"
             {
               nativeBuildInputs = [ python ];
             }
             ''
-              python3 ${./tests/differential/run.py} \
-                --reference ${./reference/server.py} \
+              python3 ${./tests/golden/run.py} \
+                --golden ${./tests/golden/responses.json} \
                 --rust ${mesh-dns}/bin/mesh-dns | tee $out
             '';
       in
@@ -111,7 +111,7 @@
         };
 
         checks = {
-          inherit mesh-dns differential;
+          inherit mesh-dns golden;
           clippy = craneLib.cargoClippy (
             commonArgs
             // {

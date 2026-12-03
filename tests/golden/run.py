@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Differential test: the Python reference server and the Rust binary answer
-the same queries in the same fake environment; every response must match.
+"""Golden test: the Rust binary answers a fixed set of queries in a fake
+environment (fake tailscale and netbird CLIs, mesh resolvers, peers and
+ping), and every response must match responses.json next to this script.
 
-Usage: run.py --reference reference/server.py --rust target/release/mesh-dns
+The golden file was recorded from the Python implementation the Rust one
+replaced (`--record --reference server.py`, see docs/testing.md). A change
+in behaviour shows up as a change of that file in review.
+
+Usage: run.py --rust target/release/mesh-dns [--golden FILE]
 
 Needs dnslib. Prints the number of exchanges compared and the differences,
 and exits non-zero when there is any difference.
@@ -341,8 +346,10 @@ SCENARIOS = [
 
 
 @contextlib.contextmanager
-def environment(scenario, workdir, reference, rust):
-    """Starts the fakes and both servers; yields their ports."""
+def environment(scenario, workdir, commands):
+    """Starts the fakes and the servers in `commands` (name → a function
+    taking the work directory and returning the command line); yields their
+    ports."""
     workdir = Path(workdir)
     fakes = []
     ts_upstream = FakeDNS(records_resolver(TS_RECORDS, TS_RCODES))
@@ -386,19 +393,6 @@ def environment(scenario, workdir, reference, rust):
     )
     ping.chmod(0o755)
 
-    # Two patches, both documented in docs/parity-contract.md: the Tailscale
-    # resolver address becomes configurable, and the startup probe for the
-    # default route targets loopback, because the build sandbox has no route.
-    patched = workdir / "server.py"
-    source = Path(reference).read_text()
-    for old, new in (
-        ('"100.100.100.100"', 'os.environ.get("TAILSCALE_DNS", "100.100.100.100")'),
-        ('("1.1.1.1", 53)', '("127.0.0.1", 53)'),
-    ):
-        if source.count(old) != 1:
-            raise SystemExit(f"reference: cannot find {old} to patch")
-        source = source.replace(old, new)
-    patched.write_text(source)
 
     env = {
         "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
@@ -414,11 +408,7 @@ def environment(scenario, workdir, reference, rust):
         "NETBIRD_DNS": nb_upstream.address,
         "PING_BIN": str(ping),
     }
-    ports = {"python": free_port(), "rust": free_port()}
-    commands = {
-        "python": [sys.executable, str(patched)],
-        "rust": [str(rust)],
-    }
+    ports = {name: free_port() for name in commands}
     processes = []
     logs = {}
     try:
@@ -426,7 +416,7 @@ def environment(scenario, workdir, reference, rust):
             logs[name] = open(workdir / f"{name}.log", "w")
             processes.append(
                 subprocess.Popen(
-                    command,
+                    command(workdir),
                     env={**env, "MESH_DNS_PORT": str(ports[name])},
                     stdout=logs[name],
                     stderr=subprocess.STDOUT,
@@ -509,37 +499,93 @@ def normalize(record):
     }
 
 
+def reference_command(reference):
+    """The Python implementation, patched as recorded in docs/testing.md:
+    the Tailscale resolver address becomes configurable, and the startup
+    probe for the default route targets loopback, because the build sandbox
+    has no route."""
+
+    def command(workdir):
+        source = Path(reference).read_text()
+        for old, new in (
+            ('"100.100.100.100"', 'os.environ.get("TAILSCALE_DNS", "100.100.100.100")'),
+            ('("1.1.1.1", 53)', '("127.0.0.1", 53)'),
+        ):
+            if source.count(old) != 1:
+                raise SystemExit(f"reference: cannot find {old} to patch")
+            source = source.replace(old, new)
+        patched = Path(workdir) / "server.py"
+        patched.write_text(source)
+        return [sys.executable, str(patched)]
+
+    return command
+
+
+def run_scenarios(commands, only):
+    """Yields (scenario, label, {name: response}) for every exchange."""
+    for scenario in SCENARIOS:
+        if only and scenario["name"] not in only:
+            continue
+        with tempfile.TemporaryDirectory() as workdir:
+            with environment(scenario, workdir, commands) as ports:
+                for label, packet, tcp in scenario["queries"]:
+                    with ThreadPoolExecutor(max_workers=len(ports)) as pool:
+                        futures = {
+                            name: pool.submit(exchange, port, packet, tcp)
+                            for name, port in ports.items()
+                        }
+                        yield scenario["name"], label, {
+                            name: future.result() for name, future in futures.items()
+                        }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--reference", required=True)
-    parser.add_argument("--rust", required=True)
+    parser.add_argument("--rust", help="the mesh-dns binary to check")
+    parser.add_argument(
+        "--golden",
+        default=str(Path(__file__).resolve().parent / "responses.json"),
+    )
+    parser.add_argument("--record", action="store_true", help="write the golden file instead")
+    parser.add_argument("--reference", help="with --record: record this server.py instead of --rust")
     parser.add_argument("--scenario", action="append", help="only run these scenarios")
     args = parser.parse_args()
 
+    if args.record:
+        if args.reference:
+            commands = {"recorded": reference_command(args.reference)}
+        elif args.rust:
+            commands = {"recorded": lambda _: [str(args.rust)]}
+        else:
+            parser.error("--record needs --reference or --rust")
+        golden = {}
+        for scenario, label, responses in run_scenarios(commands, args.scenario):
+            golden.setdefault(scenario, {})[label] = responses["recorded"]
+        Path(args.golden).write_text(json.dumps(golden, indent=1, sort_keys=True) + "\n")
+        print(f"recorded {sum(len(v) for v in golden.values())} exchanges to {args.golden}")
+        return 0
+
+    if not args.rust:
+        parser.error("--rust is required")
+    golden = json.loads(Path(args.golden).read_text())
+    commands = {"rust": lambda _: [str(args.rust)]}
     compared = 0
     differences = []
-    for scenario in SCENARIOS:
-        if args.scenario and scenario["name"] not in args.scenario:
-            continue
-        with tempfile.TemporaryDirectory() as workdir:
-            with environment(scenario, workdir, args.reference, args.rust) as ports:
-                for label, packet, tcp in scenario["queries"]:
-                    with ThreadPoolExecutor(max_workers=2) as pool:
-                        python = pool.submit(exchange, ports["python"], packet, tcp)
-                        rust = pool.submit(exchange, ports["rust"], packet, tcp)
-                        expected, actual = python.result(), rust.result()
-                    compared += 1
-                    if expected != actual:
-                        differences.append((scenario["name"], label, expected, actual))
-                        print(f"DIFF  [{scenario['name']}] {label}", flush=True)
-                    else:
-                        summary = "no response" if expected is None else RCODE.get(expected["flags"]["rcode"])
-                        print(f"same  [{scenario['name']}] {label}: {summary}", flush=True)
+    for scenario, label, responses in run_scenarios(commands, args.scenario):
+        expected = golden.get(scenario, {}).get(label, "missing from the golden file")
+        actual = json.loads(json.dumps(responses["rust"]))
+        compared += 1
+        if expected != actual:
+            differences.append((scenario, label, expected, actual))
+            print(f"DIFF  [{scenario}] {label}", flush=True)
+        else:
+            summary = "no response" if actual is None else RCODE.get(actual["flags"]["rcode"])
+            print(f"same  [{scenario}] {label}: {summary}", flush=True)
 
     for scenario, label, expected, actual in differences:
         print(f"\n[{scenario}] {label}")
-        print(f"  python: {json.dumps(expected, default=str)}")
-        print(f"  rust:   {json.dumps(actual, default=str)}")
+        print(f"  golden: {json.dumps(expected)}")
+        print(f"  rust:   {json.dumps(actual)}")
     print(f"\n{compared} exchanges compared, {len(differences)} differences")
     return 1 if differences else 0
 
