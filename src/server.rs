@@ -1,7 +1,7 @@
 //! UDP and TCP listeners. One limit of 32 requests in flight covers all
 //! listeners together; requests beyond it are dropped.
 
-use std::net::{IpAddr, Ipv4Addr, SocketAddr};
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -144,10 +144,28 @@ async fn read_exact(stream: &mut TcpStream, buffer: &mut [u8]) -> std::io::Resul
     Ok(filled)
 }
 
-/// The source address of the IPv4 default route. Cloud public IPs can be
-/// NATed and are then not assigned to the instance itself.
-pub fn default_address() -> std::io::Result<IpAddr> {
-    let probe = std::net::UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0))?;
-    probe.connect((Ipv4Addr::new(1, 1, 1, 1), 53))?;
+/// The source addresses of the default routes: the IPv4 one, which must
+/// exist, and the IPv6 one when the host has IPv6 connectivity. Cloud public
+/// IPv4 addresses can be NATed and are then not assigned to the instance
+/// itself. A wildcard would collide with other resolvers on the same port.
+pub fn default_addresses() -> std::io::Result<Vec<IpAddr>> {
+    let mut addresses = vec![route_source(IpAddr::V4(Ipv4Addr::new(1, 1, 1, 1)))?];
+    let ipv6_probe = IpAddr::V6(Ipv6Addr::new(0x2606, 0x4700, 0x4700, 0, 0, 0, 0, 0x1111));
+    match route_source(ipv6_probe) {
+        Ok(address) => addresses.push(address),
+        Err(error) => eprintln!("WARNING:root:No IPv6 default route, IPv4 only: {error}"),
+    }
+    Ok(addresses)
+}
+
+/// The local address the kernel picks to reach `destination`. Connecting a
+/// UDP socket sends nothing.
+fn route_source(destination: IpAddr) -> std::io::Result<IpAddr> {
+    let unspecified = match destination {
+        IpAddr::V4(_) => IpAddr::V4(Ipv4Addr::UNSPECIFIED),
+        IpAddr::V6(_) => IpAddr::V6(Ipv6Addr::UNSPECIFIED),
+    };
+    let probe = std::net::UdpSocket::bind((unspecified, 0))?;
+    probe.connect((destination, 53))?;
     Ok(probe.local_addr()?.ip())
 }

@@ -83,7 +83,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
             .iter()
             .map(|address| listen_address(address))
             .collect::<Result<Vec<_>, _>>()?,
-        None => vec![server::default_address()?],
+        None => server::default_addresses()?,
     };
     let port = config.port;
     Server::new(Resolver::new(config))
