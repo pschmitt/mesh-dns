@@ -17,7 +17,9 @@ Tailscale and NetBird resolvers.
 - **Alias normalization**: a peer re-registered as `node-7-1` still answers
   as `node-7`; a name two peers normalize to is left to the peer servers.
 - **`vpn` failover**: `<host>.vpn.<domain>` is a CNAME to the mesh that
-  reaches the host, checked with a ping, NetBird first.
+  reaches the host, checked with a ping, NetBird first. The answer carries
+  the target's addresses too, so forwarders that do not chase CNAMEs
+  (dnsmasq, AdGuard Home) get a usable answer.
 - **Peer servers**: when a server has no answer, it asks the other mesh DNS
   servers once, with a marked query they never forward again.
 - **ACME delegation**: `_acme-challenge` names are CNAMEs into

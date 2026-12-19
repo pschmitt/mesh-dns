@@ -739,6 +739,13 @@
      1,
      30,
      "gw.ts.mesh.example."
+    ],
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.0.1"
     ]
    ],
    "authority": [],
@@ -1501,6 +1508,13 @@
      1,
      30,
      "nbonly.nb.mesh.example."
+    ],
+    [
+     "nbonly.nb.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.100.0.9"
     ]
    ],
    "authority": [],
@@ -1780,6 +1794,13 @@
      1,
      30,
      "pc4.ts.mesh.example."
+    ],
+    [
+     "pc4.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.0.3"
     ]
    ],
    "authority": [],
@@ -1811,6 +1832,13 @@
      1,
      30,
      "pc4.ts.mesh.example."
+    ],
+    [
+     "pc4.ts.mesh.example.",
+     "AAAA",
+     1,
+     60,
+     "fd7a::3"
     ]
    ],
    "authority": [],
@@ -2220,6 +2248,13 @@
      1,
      30,
      "gw.ts.mesh.example."
+    ],
+    [
+     "gw.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.0.1"
     ]
    ],
    "authority": [],
@@ -2485,6 +2520,13 @@
      1,
      30,
      "gw.nb.mesh.example."
+    ],
+    [
+     "gw.nb.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.100.0.1"
     ]
    ],
    "authority": [],
@@ -2572,6 +2614,13 @@
      1,
      30,
      "node-10.nb.mesh.example."
+    ],
+    [
+     "node-10.nb.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.100.0.2"
     ]
    ],
    "authority": [],
@@ -2795,6 +2844,13 @@
      1,
      30,
      "pc4.ts.mesh.example."
+    ],
+    [
+     "pc4.ts.mesh.example.",
+     "A",
+     1,
+     60,
+     "100.64.0.3"
     ]
    ],
    "authority": [],

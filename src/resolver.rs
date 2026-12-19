@@ -201,12 +201,29 @@ impl Resolver {
                 reply.insert_answers(answer.answers().to_vec());
             }
             VpnChoice::Mesh(mesh) => {
-                let target = format!("{host}.{}.{}.", mesh.label(), self.config.domain);
+                let query = &request.queries()[0];
+                let target = name_from(&format!("{host}.{}.{}.", mesh.label(), self.config.domain));
                 reply.add_answer(Record::from_rdata(
-                    request.queries()[0].name().clone(),
+                    query.name().clone(),
                     VPN_TTL,
-                    RData::CNAME(CNAME(name_from(&target))),
+                    RData::CNAME(CNAME(target.clone())),
                 ));
+                // This server is authoritative for the target too, so the
+                // answer carries its addresses: forwarders such as dnsmasq
+                // and AdGuard Home pass a lone CNAME on without chasing it.
+                if matches!(query.query_type(), RecordType::A | RecordType::AAAA) {
+                    let chased = if wire::is_peer_query(request) {
+                        wire::peer_question(target, query.query_type())
+                    } else {
+                        wire::question(target, query.query_type())
+                    };
+                    let chased = self.respond(chased).await?;
+                    if chased.response_code() == ResponseCode::NoError {
+                        for record in chased.answers() {
+                            reply.add_answer(record.clone());
+                        }
+                    }
+                }
             }
             VpnChoice::Fail(code) => {
                 reply.set_response_code(code);
